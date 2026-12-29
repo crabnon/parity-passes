@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying manuscript when using these proofs."
+title: "Parity Learning Beyond Constant Passes"
+type: software
+authors:
+  - family-names: Zhang
+    given-names: Chunran
+    orcid: "https://orcid.org/0009-0005-8865-2090"
+repository-code: "https://github.com/crabnon/parity-passes"
+license: Apache-2.0
+preferred-citation:
+  type: unpublished
+  title: "Parity Learning Beyond Constant Passes"
+  authors:
+    - family-names: Zhang
+      given-names: Chunran
+      orcid: "https://orcid.org/0009-0005-8865-2090"
