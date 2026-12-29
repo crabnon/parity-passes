@@ -4,7 +4,7 @@ How much space can we save by reading the same equations more than once?
 
 ## Overview
 
-[Paper (PDF)](paper/parity-learning.pdf) · [LaTeX source](paper/) · [Interactive figure](demo/) · [Lean proofs](lean/) · [Theorem statements](lean/README.md#statements) · [Proof audit](lean/Audit.lean)
+[Paper (PDF)](paper/parity-learning.pdf) · [LaTeX source](paper/) · [Interactive figure](demo/README.md) · [Lean proofs](lean/) · [Checks](tests/)
 
 A learner sees independent uniform binary vectors paired with their inner
 products with a uniform secret of length $n$. Each of the $P$ passes
@@ -30,21 +30,9 @@ For the proofs, install [Elan](https://github.com/leanprover/elan) and Git.
 The [toolchain](lean/lean-toolchain) selects Lean 4.24.0 and the
 [Lake manifest](lean/lake-manifest.json) pins Mathlib and its dependencies.
 
-## Data
-
-The [learning model](lean/ParityPasses/Model.lean) specifies a uniform
-secret and independent uniform rows. The proofs use no external dataset.
-The [six finite cases](data/) specify the row lists used to check the
-sample threshold.
-
-The [interactive figure](demo/README.md) generates the scan order locally
-from the pass number and the stopping point. For example, stopping after
-B on the second pass gives ABC · AB.
-
 ## Reproduction
 
-To reproduce the [finite checks](results/README.md), run `./scripts/check.sh`
-from the repository root. To verify the Lean proofs, run
+From the repository root, run
 
 ```sh
 cd lean
@@ -53,16 +41,14 @@ lake build
 lake env lean -DwarningAsError=true --run Audit.lean
 ```
 
-The audit checks 34 named results and replays 673 declarations across
+The [audit](lean/Audit.lean) checks 34 named results and replays 673 declarations across
 29 modules. The [proof guide](lean/README.md#checking-the-proofs)
 explains the trust assumptions and four excluded compiler-generated helpers.
 
-## Results
+The [additional checks](tests/) cover the paper’s statements, numbered
+equations and small examples.
 
-With two equations in two dimensions the optimal success probability is
-$43/64>2/3$. With three equations in three dimensions it falls to
-$2619/4096<2/3$. The [exact counts](results/threshold.csv) illustrate why
-the sample threshold in Theorem 1 starts at $n=3$.
+## Results
 
 | Result | Lean statement | Proof |
 | --- | --- | --- |
