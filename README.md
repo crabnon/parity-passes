@@ -4,7 +4,7 @@ How much space can we save by reading the same equations more than once?
 
 ## Overview
 
-[Interactive figure](demo/) · [Lean proofs](lean/) · [Theorem statements](lean/README.md#statements) · [Proof audit](lean/Audit.lean)
+[Paper (PDF)](paper/parity-learning.pdf) · [LaTeX source](paper/) · [Interactive figure](demo/) · [Lean proofs](lean/) · [Theorem statements](lean/README.md#statements) · [Proof audit](lean/Audit.lean)
 
 A learner sees independent uniform binary vectors paired with their inner
 products with a uniform secret of length $n$. Each of the $P$ passes
@@ -20,6 +20,9 @@ $$
 
 ## Installation
 
+The [paper](paper/README.md) builds with TeX Live and latexmk. The finite
+checks use only the Python standard library (tested with Python 3.12).
+
 Open [demo/index.html](demo/index.html) locally to explore the cut in
 Section 2.2. The figure runs without a build step.
 
@@ -31,13 +34,17 @@ The [toolchain](lean/lean-toolchain) selects Lean 4.24.0 and the
 
 The [learning model](lean/ParityPasses/Model.lean) specifies a uniform
 secret and independent uniform rows. The proofs use no external dataset.
+The [six finite cases](data/) specify the row lists used to check the
+sample threshold.
+
 The [interactive figure](demo/README.md) generates the scan order locally
 from the pass number and the stopping point. For example, stopping after
 B on the second pass gives ABC · AB.
 
 ## Reproduction
 
-From the repository root, run
+To reproduce the [finite checks](results/README.md), run `./scripts/check.sh`
+from the repository root. To verify the Lean proofs, run
 
 ```sh
 cd lean
@@ -51,6 +58,11 @@ The audit checks 34 named results and replays 673 declarations across
 explains the trust assumptions and four excluded compiler-generated helpers.
 
 ## Results
+
+With two equations in two dimensions the optimal success probability is
+$43/64>2/3$. With three equations in three dimensions it falls to
+$2619/4096<2/3$. The [exact counts](results/threshold.csv) illustrate why
+the sample threshold in Theorem 1 starts at $n=3$.
 
 | Result | Lean statement | Proof |
 | --- | --- | --- |

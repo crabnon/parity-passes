@@ -1,0 +1,183 @@
+\section{The upper bound}\label{sec:upper}
+
+\subsection{The sample threshold}\label{sec:samples}
+
+We match the space lower bound using just $n+1$ equations.
+Even with unlimited space we cannot omit the extra equation.
+
+Indeed, with $n$ equations the probability of full rank is
+\[
+ \prod_{i=0}^{n-1}(1-2^{i-n})\le
+ \prod_{j=1}^3(1-2^{-j})=\frac{21}{64}<\frac13
+ \qquad(n\ge3).
+\]
+The span of $i$ independent rows contains $2^i$ vectors.
+For dependent rows, translation by a nonzero kernel vector preserves
+all labels and pairs the secrets. At most one secret in each pair
+can be guessed correctly. Thus the success probability is at most
+$(1+21/64)/2<2/3$. Fewer equations cannot help.
+
+For the converse take $n+e$ equations, where $e\ge1$.
+Fix a deterministic rule for guessing the secret. Let $G$ be any
+event depending only on the rows such that on $G$ the rule always
+returns a solution. Fix rows in $G$. Charge a wrong answer $y$ on
+secret $x$ to the unordered pair $\{x,y\}$. Since $x$ and $y$ give the
+same labels, the rule also returns $y$ on secret $y$. Thus each
+pair is charged at most once.
+
+A random row gives equal labels on two fixed distinct secrets with
+probability $1/2$, since it must be orthogonal to their nonzero
+difference. Count all pairs with equal labels, whether or not $G$
+holds. Averaging over the rows and dividing by $2^n$ gives
+\[
+     \Pr(\text{wrong answer},G)\le 2^{-n}\binom{2^n}{2}2^{-n-e}<2^{-e-1}.
+\]
+Storing $n+1$ equations and returning any solution thus gives success
+at least $3/4$. For $e=1$ the same count gives success at least $2/3$
+as soon as $\Pr(G)\ge11/12$.
+
+\newpage
+\subsection{The block algorithm}
+
+Write the equations as
+\[
+                         Ax=b,\qquad Cx=g,
+\]
+where $A$ consists of the first $n$ rows and $C$ of the remaining
+$e$ rows. We allow $A$ to be singular.
+
+For $1\le k\le n$ let $U$ take the first $k$ coordinates and
+$B=U^{\mathsf T}$. For $d\ge1$ put
+\[
+   \Kry=[B,\ AB,\ldots,A^{d-1}B],\qquad
+   \Obs=\begin{bmatrix} U\\ UA\\ \vdots\\ UA^{d-1}\end{bmatrix}.
+\]
+We use $\Kry$ to write the answer and $\Obs$ to check it.
+Suppose $\Kry$ is onto and $\Obs$ is one-to-one. Solve for
+$z\in\F^{dk}$ in
+\begin{equation}\label{eq:solve}
+                    \Obs A\Kry z=\Obs b,\qquad C\Kry z=g.
+\end{equation}
+There is a solution since we can take $\Kry z=x$. Conversely any
+solution satisfies $A\Kry z=b$ by injectivity of $\Obs$. Thus
+$\Kry z$ solves all $n+e$ equations. We need not test the two rank
+conditions. Fix a rule depending only on~\eqref{eq:solve} to choose a
+solution, taking $z=0$ if none exists.
+
+The matrix $\Obs A\Kry$ has $d^2$ blocks, but its $(i,j)$ block is
+$UA^{i+j+1}B$ for $0\le i,j<d$. There are only $2d-1$ possible
+exponents. Following Coppersmith~\cite{block}, we store the
+blocks by exponent. For convenience we keep a table of $2d$ rows.
+Row $i$, for $0\le i<2d$, is
+\begin{equation}\label{eq:table}
+              \big(UA^{i+1}B,\ CA^iB,\ UA^i b,\ g\big).
+\end{equation}
+The first component gives $\Obs A\Kry$. The first $d$ rows of the
+remaining components give $C\Kry$, $\Obs b$ and $g$. We store
+neither $\Kry$ nor $\Obs$.
+
+\paragraph{Filling the table.}
+Start pass $i+1$ with $V=A^iB$. Each row of $A$ gives one row of
+$AV$ by multiplying the incoming row by $V$. In the same way the
+remaining $e$ rows give $CV$. On the first pass the labels give
+$b,g$. On later passes we also multiply the vector $A^{i-1}b$
+from the preceding pass by $A$. Thus we obtain row $i$
+of~\eqref{eq:table} and keep $AV,A^i b$ for the next pass.
+
+\paragraph{Reading out the answer.}
+Write $z=(z_0,\ldots,z_{d-1})$ in blocks of length $k$.
+Reset $V=B$ and $y=0$. For $j=0,\ldots,d-1$ use one pass to replace
+\[
+                        (V,y)\quad\text{by}\quad(AV,y+Vz_j).
+\]
+The block $z_j$ is a function of the table. Since transitions are
+unrestricted, we can use this function directly without storing $z$.
+At the end
+$y=\sum_{j<d}A^jBz_j=\Kry z$.
+
+The $3d$ passes use the table, a block and a vector, and buffers
+for the new block, the product with $C$, the new vector and $g$.
+Together these take
+\begin{equation}\label{eq:bits}
+               2d(k^2+ek+k+e)+2nk+2n+ek+e
+\end{equation}
+bits. The layer specifies the pass and position.
+
+\newpage
+\paragraph{The two rank conditions.}
+We bound the probability that $\Obs$ fails to be one-to-one.
+Put $W=\ker U$. Failure of injectivity of $\Obs$ means that for some
+nonzero $v$, the vectors $v,Av,\ldots,A^{d-1}v$ all lie in $W$.
+We count the possible initial parts of such a sequence.
+
+\begin{orbitlemma}
+Let $A$ be a uniform $n\times n$ binary matrix, $W$ a fixed
+subspace of codimension $k\ge2$ and $d\ge1$. Then
+\[
+ \Pr\big(\exists v\ne0:\ v,Av,\ldots,A^{d-1}v\in W\big)
+ \le 2^{n-kd}+\frac{1}{2^{k-1}-1}.
+\]
+\end{orbitlemma}
+\begin{proof}
+Prescribing the images of $s$ linearly independent vectors costs a
+factor $2^{-ns}$ in probability. Indeed, extend them to a basis and
+choose the images of the remaining basis vectors freely.
+
+If the $d$ vectors are linearly independent, each of at most $|W|^d$
+choices prescribes $d-1$ images. This gives at most
+$|W|^d2^{-n(d-1)}=2^{n-kd}$.
+
+Otherwise take the least $s$ with $A^sv$ in the span of its
+predecessors. Then $1\le s<d$. There are at most $|W|^s$ choices
+for the first $s$ vectors and $2^s$ choices for the next one.
+This prescribes $s$ images. Summing gives at most
+\[
+             \sum_{s=1}^{d-1}|W|^s2^s2^{-ns}
+             \le\sum_{s\ge1}2^{-(k-1)s}=\frac1{2^{k-1}-1}.\qedhere
+\]
+\end{proof}
+
+Apply the lemma also to $A^{\mathsf T}$, since $\Kry^{\mathsf T}$
+is $\Obs$ with $A$ replaced by $A^{\mathsf T}$. Take $G$ to be the
+event that both rank conditions hold. By the pair count in
+Section~\ref{sec:samples} and a union bound, the failure probability
+is at most
+\begin{equation}\label{eq:failure}
+                 2^{-e-1}+2\left(2^{n-kd}+\frac1{2^{k-1}-1}\right).
+\end{equation}
+This uses no independence between the rank conditions.
+
+\subsection{The space bound}
+
+Take $n\ge16$ and $1\le e\le8$. For $P\ge24$ it remains to choose
+$k$ and $d$ so that $kd\ge2n$ and $3d\le P$. Put
+\[
+                k=8+\floor{12n/P},\qquad d=1+\floor{2n/k}.
+\]
+Then $8\le k\le n$ and $2n\le kd\le3n$. Since $k\ge12n/P$,
+we have $3d\le3+P/2\le P$. The second term in~\eqref{eq:failure}
+is at most $2(2^{-n}+1/127)<1/40$. Thus success is at least
+$39/40-2^{-e-1}$, which exceeds $2/3$ for $e=1$ and $97/100$
+for $e=8$. Using $k^2+8k+k+8\le4k^2$ and $kd\le3n$
+in~\eqref{eq:bits} gives $S\le8dk^2+6nk\le30nk$, whence
+\[
+                    PS\le30n(8P+12n)\le360(Pn+n^2).
+\]
+
+For $P<24$ store the first $n+e$ labelled rows in one pass and
+return any solution. The error probability is at most $2^{-e-1}$
+and $P(n+1)(n+e)\le360(Pn+n^2)$. In both cases leave the state
+unchanged on unused rows and passes. Taking $e=1$ completes the proof
+of Theorem~\ref{thm:main}.\hfill$\square$
+
+\newpage
+\section*{Formal proofs}
+Theorems~\ref{thm:main} and~\ref{thm:product} and
+Corollary~\ref{cor:question} have been formalized in Lean~4.
+The proofs are available as ancillary files and at
+\url{https://github.com/crabnon/parity-passes}.
+The formal proof gives
+\[
+  \frac{n+n^2/P}{1+2^{22}}\le S(n,P,m)\le360(n+n^2/P)
+\]
+for $n\ge2^{16}$, $P\ge1$ and $n+1\le m\le2^{\floor{n/1024}}$.

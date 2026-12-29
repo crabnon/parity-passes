@@ -1,0 +1,220 @@
+\section{The lower bound}\label{sec:lower}
+
+Fix a program as in Theorem~\ref{thm:product}. Put
+\[
+                R=2^r,\qquad H=R^{16},\qquad K=H^5=R^{80}.
+\]
+Thus $2^n\ge R^{1024}$. On the reference tape, with law $Q$, all
+pairs $(a,b)$ are independent and uniform in $\F^n\times\F$.
+For $w\in\F^n$ let $P_w$ be the law of the tape given $x=w$.
+The density of one sample under $P_w$ relative to $Q$ is
+\[
+                    D_w(a,b)=1+(-1)^{b+a\cdot w}.
+\]
+Under either law all passes read the same tape.
+Write $\E_w$ for the uniform average over $w$.
+
+\subsection{The moment bound}
+
+Consider a one-pass program of arbitrary width with a fixed start.
+Write $Z_i$ for its state after $i$ samples
+and $q_i(z)=Q(Z_i=z)$. On arrival at $z$ put
+\[
+ L_i(z,w)=
+ \frac{P_w(Z_i=z,\ \text{no deletion before time }i)}{q_i(z)}.
+\]
+Set the ratio to zero when the denominator vanishes. Initially $L_0=1$ at the starting
+state. Delete the mass for $w$ at $z$ if $L_i(z,w)>K$, leaving
+\[
+                   B_i(z,w)=L_i(z,w)\ind_{\{L_i(z,w)\le K\}}.
+\]
+We keep every path in $q_i$. Thus, writing $Y$ for the next pair,
+for $q_{i+1}(z')>0$ we have
+\begin{equation}\label{eq:update}
+ L_{i+1}(z',w)=
+ \E_Q\big[B_i(Z_i,w)D_w(Y)\mid Z_{i+1}=z'\big].
+\end{equation}
+Indeed, each $(z,y)$ leading to $z'$ contributes
+$q_i(z)Q(Y=y)$ to the denominator and this quantity times
+$B_i(z,w)D_w(y)$ to the numerator. In particular $0\le L_i\le2K$
+even before deletion.
+
+Why take a fourth moment? The three pieces of the tape contribute
+one ratio each. For the middle piece we also bound the indicator
+of a deletion by the ratio divided by $K$. Thus the middle ratio
+occurs twice.
+
+\begin{statelemma}
+For any $i\le R$ and state $z$,
+\[
+         \E_w L_i(z,w)^4\ge H^4
+         \quad\Longrightarrow\quad
+         q_i(z)\le 2(2/H)^r.
+\]
+\end{statelemma}
+\begin{proof}
+Fix $i,z$ and write $L(w)=L_i(z,w)$. Take $f=L^3$.
+Averaging $f$ against the likelihood ratio gives $\E_w L^3$ at
+the start and $\E_w L^4$ at $z$. By the arithmetic--geometric mean inequality,
+$4HL^3\le H^4+3L^4$. Since $\E_w L^4\ge H^4\ge H$, we get
+$H\E_w L^3\le \E_w L^4$ and
+\[
+                    \frac{1+\E_w L^3}{1+\E_w L^4}\le\frac2H.
+\]
+
+To raise this saving to the $r$th power, put
+\[
+           M_j=\E_Q\left[\big(1+\E_w f(w)L_j(Z_j,w)\big)^r\right].
+\]
+The contribution of $z$ to $M_i$ gives
+$q_i(z)(1+\E_w L^4)^r\le M_i$. Since $M_0=(1+\E_w L^3)^r$,
+it suffices to prove $M_i\le2M_0$.
+
+By~\eqref{eq:update} and convexity, $M_{j+1}$ is at most
+\[
+           \E_Q\left[\big(1+\E_w f(w)B_j(Z_j,w)D_w(Y)\big)^r\right].
+\]
+Fix $u$ with $q_j(u)>0$. Given $Z_j=u$ under $Q$, the next pair
+$Y=(a,b)$ is uniform. Put $g(w)=f(w)B_j(u,w)$, $X=\E_w g(w)$ and
+$\Delta=\E_w g(w)(D_w(Y)-1)$. Then $|\Delta|\le X$ and
+\[
+        \E_Y\Delta=0,\qquad
+        \E_Y\Delta^2=2^{-n}\E_w g(w)^2\le 2^{-n}(2K)^8.
+\]
+Indeed, the cross term for $w,w'$ has sign $(-1)^{a\cdot(w+w')}$,
+which averages to zero unless $w=w'$.
+
+For $|t|\le1$ the binomial expansion gives
+$(1+t)^r\le1+rt+2^rt^2$. Take $t=\Delta/(1+X)$.
+The linear term disappears on averaging, so
+\[
+ \E_Y[(1+X+\Delta)^r]\le
+ \left(1+\frac{2^r(2K)^8}{2^n}\right)(1+X)^r
+ \le (1+R^{-2})(1+X)^r,
+\]
+where we used $2K\le R^{81}$ and $2^n\ge R^{1024}$.
+Since $B_j\le L_j$, averaging over $u$ gives
+$M_{j+1}\le(1+R^{-2})M_j$. Now $i\le R$ and
+$(1+R^{-2})^i\le\sum_{\ell\ge0}R^{-\ell}\le2$.
+\end{proof}
+
+\subsection{The first deletion}
+
+Fix an interval $I$ and the states entering it on the first $p$
+passes. Run the $p$ scans of $I$ in parallel, giving the same pair
+to every coordinate. This is a one-pass program from the tuple
+of entrances to the tuple of exits. For prescribed exits write
+$q_I$ for their reference probability and $L_I(w)$ for the ratio on
+arrival. An empty interval leaves the state unchanged. For zero
+passes there is only one state. In either case the actual exit has
+$q_I=L_I(w)=1$.
+
+After position $b$ on pass $p$, check each $I=[a,b]$ with
+$1\le a\le b$. Use the actual states just before $a$ and just
+after $b$ on the first $p$ passes as entrances and exits.
+The check is bad if $L_I(x)>K$. Deletions occur only in the
+auxiliary scans and leave the original computation unchanged.
+
+Let $E_{p,a,b}$ be the event that this check is bad and no check
+at an earlier step was bad. Several checks at the same step may
+qualify.
+
+\begin{intervallemma}
+For each $p,a,b$,
+\[
+          \Pr(E_{p,a,b})\le
+          \frac{H^4}{K}+2^{3PS}(2K)^3\,2(2/H)^r.
+\]
+\end{intervallemma}
+\begin{proof}
+Cut the tape just before $a$ and just after $b$. Write $A,B,C$ for
+the three pieces, in order. Stop just after $B$ on pass $p$.
+For $p=2$ we have read $ABCAB$. In general we have read
+$(ABC)^{p-1}AB$.
+
+In pass $j$ let $u_j,v_j,z_j$ be the states at the start, after
+$A$ and after $B$, respectively. Fix
+\[
+                 \tau=(u_j,v_j,z_j)_{1\le j\le p},
+\]
+with $u_1$ the initial state. Each of the following requirements
+can be checked on just one piece. Its line gives the entrances
+and exits defining $q_I,L_I$ for that piece.
+\[
+\begin{array}{ccl}
+ A & u_j\longmapsto v_j     & (1\le j\le p),\\
+ B & v_j\longmapsto z_j     & (1\le j\le p),\\
+ C & z_j\longmapsto u_{j+1} & (1\le j<p).
+\end{array}
+\]
+For example, in $ABCAB$ the only requirement on $C$ is to take
+$z_1$ to $u_2$. The three lines hold if and only if the computation
+has precisely these states. To see this, start at $u_1$ and follow
+the maps in order. Since the requirements concern disjoint parts
+of the tape,
+\begin{equation}\label{eq:partition}
+              Q(\tau)=q_Aq_Bq_C,\qquad \sum_\tau Q(\tau)=1.
+\end{equation}
+
+Consider a nonempty proper prefix of one of the three pieces,
+ending at position $i$. For $A$ we checked
+$[1,i]$ on pass $p$, and for $B$ we checked $[a,i]$ on pass $p$.
+In both cases $i<b$. For $C$, if $p>1$, we checked $[b+1,i]$ on
+pass $p-1$, even though $i>b$. When $p=1$ no check is needed
+for $C$. Each check starts with the entrances in its line above.
+Shortening the scan to a prefix leaves~\eqref{eq:update} unchanged
+up to that point. Thus the check uses exactly the ratio for deciding
+deletion there. Empty prefixes have ratio one. On $E_{p,a,b}$ all
+three scans reach their ends without an earlier deletion.
+
+For fixed $w,\tau$, require on each piece $I$ its line in the
+display and no deletion on any proper prefix of $I$. This event
+depends only on the samples in $I$ and has probability $q_I L_I(w)$
+under $P_w$. Thus the three probabilities multiply. We may drop
+all remaining requirements except $L_B(w)>K$. Averaging over $w$
+gives
+\begin{equation}\label{eq:pieces}
+ \Pr(E_{p,a,b},\tau)
+ \le Q(\tau)\E_w\big[L_A(w)L_B(w)L_C(w)\ind_{\{L_B(w)>K\}}\big].
+\end{equation}
+Here we dropped the earlier checks straddling a cut. Independence
+holds for the three tests with prescribed boundary states. We never
+condition on the observed states.
+
+If all three fourth moments are at most $H^4$, then
+\[
+ L_A L_B L_C\ind_{\{L_B>K\}}\le\frac{L_A L_B^2 L_C}{K}
+       \le\frac{L_A^4+2L_B^4+L_C^4}{4K}.
+\]
+The average in~\eqref{eq:pieces} is at most $H^4/K$. Summing over
+these $\tau$ still gives at most $H^4/K$ by~\eqref{eq:partition}.
+
+Otherwise the state lemma gives $q_I\le2(2/H)^r$ on at least one
+piece, so the same holds for $Q(\tau)$. Each $L_I$ is at most $2K$.
+There are at most $2^{3pS}\le2^{3PS}$ choices of $\tau$.
+\end{proof}
+
+\newpage
+\subsection{The success probability}
+
+We now finish the proof of Theorem~\ref{thm:product}.
+Suppose $P\le R$. The first term in the interval lemma is $R^{-16}$.
+Since $PS\le r^2$, $2K\le R^{81}$ and $H/2\ge R^{15}$,
+the second is at most
+\[
+                    R^{3r} R^{243} R^{1-15r}\le R^{-16}.
+\]
+There are at most $Pm^2\le R^3$ checks. Summing over all possible first
+bad checks bounds the probability of any bad check by $2R^{-13}$.
+
+For a nonempty tape take $B$ to be the whole tape and $p=P$.
+Each $\tau$ gives a single guess $w$. To succeed without a bad
+check we need $x=w$ and $L_B(w)\le K$. As in~\eqref{eq:pieces}
+the contribution is at most $2^{-n}Q(\tau)K$. Summing gives
+\[
+                   \Pr(\text{success})\le 2R^{-13}+K2^{-n}\le1/R.
+\]
+For $m=0$ a fixed guess succeeds with probability $2^{-n}$.
+Finally, if $P>R$ then $PS\le r^2$ implies $S<r$. There are at most $2^S$
+possible guesses, so success is at most $2^{S-n}\le1/R$.
+\hfill$\square$
