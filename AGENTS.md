@@ -1,10 +1,13 @@
 # Working in this repository
 
-Read [README.md](README.md) and [Crab Canon practice](https://github.com/crabnon/practice/blob/main/README.md).
-Use a separate branch for each task. Keep the README order and omit unused sections.
+Read [README.md](README.md) and follow [Crab Canon practice](https://github.com/crabnon/practice/blob/main/README.md).
+Read the guide from GitHub or a current local checkout. With GitHub CLI, run
+`gh api -H 'Accept: application/vnd.github.raw+json' repos/crabnon/practice/readme`.
+If access fails, flag the gap before making decisions that depend on the guide.
 
-- Keep the Lake project in `lean/`. Update the [proof guide](lean/README.md) when declarations change.
-- Run the build and audit in the README from a clean checkout before release. Check the hypotheses, quantifiers and conclusions against the manuscript separately.
-- Preserve the pinned dependencies and audit scope unless the task calls for changing them.
-- Keep build products, private drafts and review records out of Git. Obtain author approval before a public release.
-- For the interactive figure, follow the [Crab Canon demo guide](https://github.com/crabnon/practice/blob/main/skills/crab-demo/SKILL.md).
+- Check the current revision, local changes and relevant evidence before editing. Use a separate branch per task.
+- Write in English by default. Keep the README order and directory names. Remove unused template prompts and empty placeholders when starting a project.
+- Prefer the smallest change that solves the problem. Test it and report what remains unverified.
+- Preserve original data, negative results and author edits. Obtain approval before changing frozen protocols or final manuscripts, destructive actions or public releases.
+- Keep secrets and large artifacts out of Git. Record commands and lightweight evidence with the work.
+- For interactive figures, follow [the demo skill](https://github.com/crabnon/practice/blob/main/skills/crab-demo/SKILL.md).

@@ -27,6 +27,14 @@ For the proofs, install [Elan](https://github.com/leanprover/elan) and Git.
 The [toolchain](lean/lean-toolchain) selects Lean 4.24.0 and the
 [Lake manifest](lean/lake-manifest.json) pins Mathlib and its dependencies.
 
+## Data
+
+The [learning model](lean/ParityPasses/Model.lean) specifies a uniform
+secret and independent uniform rows. The proofs use no external dataset.
+The [interactive figure](demo/README.md) generates the scan order locally
+from the pass number and the stopping point. For example, stopping after
+B on the second pass gives ABC · AB.
+
 ## Reproduction
 
 From the repository root, run
