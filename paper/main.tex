@@ -1,0 +1,68 @@
+\documentclass[11pt,letterpaper,oneside]{article}
+\usepackage[letterpaper,hmargin=1.06in,top=1.06in,bottom=1.08in,includefoot,footskip=23pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\microtypesetup{protrusion=false}
+% Keep large delimiters and operators readable when copying a formula.
+\ifdefined\pdfglyphtounicode
+  \InputIfFileExists{glyphtounicode-cmr.tex}{}{}
+\fi
+\def\DoNotLoadEpstopdf{}
+\usepackage[hidelinks]{hyperref}
+\usepackage{orcidlink}
+\newcommand{\papertitle}{Parity Learning Beyond Constant Passes}
+\hypersetup{pdftitle={\papertitle},pdfauthor={Chunran Zhang},
+  pdfsubject={Space complexity of learning parity in multiple passes}}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Kry}{\mathcal K}
+\newcommand{\Obs}{\mathcal O}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{statelemma}{State lemma}
+\newtheorem*{intervallemma}{Interval lemma}
+\newtheorem*{orbitlemma}{Orbit lemma}
+\setlength{\parindent}{1.35em}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\mbox{\papertitle}\par}
+\vspace{1.2em}
+{\large Chunran Zhang\,\orcidlink{0009-0005-8865-2090}\par}
+\vspace{.3em}
+School of Computing and Artificial Intelligence\\
+Southwest Jiaotong University\\
+\href{mailto:chronis@my.swjtu.edu.cn}{\texttt{chronis@my.swjtu.edu.cn}}
+\end{center}
+\begin{abstract}
+Let $x,a_1,\ldots,a_m$ be independent uniform vectors in $\F^n$.
+How much space is needed to recover $x$ with probability at least
+$2/3$ from the pairs $(a_i,a_i\cdot x)$ in $P$ passes in the same order?
+
+For all sufficiently large $n$ and $n+1\le m\le2^{\floor{n/1024}}$,
+the answer in the ordered branching program model is
+$\Theta(n+n^2/P)$ bits, uniformly in $P\ge1$. With only $n$ pairs
+even unlimited space does not suffice. Throughout this range of $m$,
+if the product of space and passes is $o(n^2)$, the success probability
+is at most $2^{-\Omega(n)}$. This gives a negative answer to a
+question of Lyu, Tal, Wu and Yang (FOCS~2023).
+
+For the lower bound we run the passes side by side on each interval.
+When a likelihood ratio first exceeds a given bound, we cut the tape
+at the ends of the corresponding interval. For a fixed secret and
+prescribed boundary states the three pieces can be checked independently.
+For the upper bound we keep projections of successive powers of the
+matrix of the first $n$ rows. One extra row suffices even when this
+matrix is singular.
+\end{abstract}
+\input{opening}
+\input{lower}
+\input{upper}
+\input{references}
+\end{document}

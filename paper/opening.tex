@@ -1,0 +1,146 @@
+\section{Introduction}
+
+Choose $x,a_1,\ldots,a_m$ independently and uniformly from $\F^n$.
+We are given
+\[
+                 (a_1,a_1\cdot x),\ldots,(a_m,a_m\cdot x).
+\]
+How much space can we save by reading this list more than once?
+
+In one pass we can store a basis of the equations in $O(n^2)$ bits.
+Raz~\cite{raz} showed that any one-pass algorithm using $o(n^2)$ bits
+needs exponentially many samples for constant success probability.
+For two passes Garg, Raz and Tal~\cite{two} proved a lower bound of
+$\Omega(n^{3/2})$ bits for fewer than $2^{c\sqrt n}$ samples,
+where $c>0$ is a sufficiently small constant. Lyu, Tal, Wu and
+Yang~\cite{constant} proved the quadratic lower bound for every
+constant number of passes.
+
+How does the space depend on the number $P$ of passes?
+For $2\le P\le 2^n$, Lyu et al.~\cite[Theorem~7]{constant} also gave
+a $P$-pass algorithm using $O(n^2/\log P)$ bits and $O(Pn)$ samples.
+They ask~\cite[Section~2.5]{constant} whether
+$n^{o(1)}$ passes suffice with $n^{2-\Omega(1)}$ bits and
+$2^{n^{1-\Omega(1)}}$ samples.
+
+\subsection{Main results}
+
+Each pass reads the same list in order. The final state determines
+the guess. Write $S(n,P,m)$ for the least number of bits with which
+one can recover $x$ with probability at least $2/3$, when possible.
+
+\begin{theorem}\label{thm:main}
+Let $n\ge3$ and $P\ge1$. Success with probability at least $2/3$
+is possible if and only if $m\ge n+1$. If $n\ge 2^{16}$ and
+$n+1\le m\le 2^{\floor{n/1024}}$, then
+\[
+                  S(n,P,m)=\Theta\left(n+\frac{n^2}{P}\right),
+\]
+where the comparison constants are absolute.
+\end{theorem}
+
+For example, $\ceil{\sqrt n}$ passes require $\Theta(n^{3/2})$ bits
+even if we use all $2^{\floor{n/1024}}$ samples. The first $n+1$
+already suffice for the upper bound.
+
+We use ordered branching programs as in~\cite[Definitions~2--4]{constant}. For an integer $S\ge0$, an $S$-bit
+program has a fixed initial state and at most $2^S$ states at each step.
+On pass $p$ at position $i$ the new state is any function of the old state
+and $(a_i,a_i\cdot x)$. The function may depend on $p$ and $i$.
+The last state of one pass is the first state of the next.
+There is no restriction on the time spent on a transition.
+Randomization cannot improve the optimum, since some choice of
+the coins gives at least the average success probability.
+
+The next bound on the success probability depends on $P$ and $S$
+only through their product.
+
+\begin{theorem}\label{thm:product}
+Let $r\ge64$ be an integer, $n\ge1024r$, $P\ge1$ and $m\le 2^r$.
+If $PS\le r^2$, an $S$-bit program recovers $x$ with probability
+at most $2^{-r}$.
+\end{theorem}
+
+\begin{corollary}\label{cor:question}
+For any fixed $\delta,\eta>0$, a program using $n^{o(1)}$ passes,
+$O(n^{2-\delta})$ bits and $2^{O(n^{1-\eta})}$ samples succeeds
+with probability at most $2^{-\floor{n/1024}}$ for all sufficiently
+large $n$.
+\end{corollary}
+\begin{proof}
+Take $r=\floor{n/1024}$. Eventually $P\le n^{\delta/2}$, so
+$PS=O(n^{2-\delta/2})=o(n^2)$. Since $n^{1-\eta}=o(n)$, we also
+have $m\le2^r$ for all sufficiently large $n$.
+\end{proof}
+
+This settles the question of Lyu et al.~\cite[Section~2.5]{constant}.
+
+To obtain the lower bound in Theorem~\ref{thm:main} take the same $r$.
+There are at most $2^S$ possible guesses. Thus success above $1/2$
+requires both $S\ge n$ and $PS>r^2$. Since $n\le2048r$, we get
+$Pn+n^2\le(1+2^{22})PS$.
+
+The least number of passes for linear space is $\Theta(n)$
+in the stated sample range. With sufficiently many samples one pass
+suffices. Keep the labels of the unit vectors as they occur.
+The probability of missing any of them is at most $n(1-2^{-n})^m$.
+
+\subsection{Proof overview}
+
+The state at the start of the second pass may depend on every
+equation we are about to read. Fixing this state lets us apply a
+one-pass bound. But a bound of $2^{-\Omega(n)}$ for each fixed
+start may be lost on summing over $2^S$ starts. The transfer lemma
+of Garg, Raz and Tal~\cite{two} controls this loss. Successive
+applications in~\cite{constant} give a space lower bound of
+$n^{2-o(1)}$ for $o(\log\log n)$ passes.
+
+For one pass, Raz~\cite{many} and Garg, Raz and Tal~\cite{extractor}
+bound the probability of reaching a \emph{fixed} significant vertex
+in a truncated computation by $2^{-\Omega(n^2)}$ for parity.
+We can sum such a bound over $2^{O(PS)}$ choices when $PS$ is a
+small enough multiple of $n^2$. We must still account for the more
+frequent events discarded along the way.
+
+Replace the labels by independent fair bits to obtain a reference
+tape. For fixed $x$ compare the probability of reaching a state
+on the correctly labelled tape with that on the reference tape.
+When the ratio is too large, discard the paths to this state in
+the numerator alone.
+
+Fix the states entering an interval on the first $p$ passes.
+Run these passes side by side. Each row contributes just one
+likelihood factor, however many times we read it.
+
+Why check every interval? Suppose the first deletion occurs
+at position $b$ on pass $p$ for the interval $[a,b]$.
+We have read the part before $a$ and the interval itself $p$ times,
+and the part after $b$ only $p-1$ times. For each piece scanned at
+least once, every nonempty proper prefix was checked on its last scan.
+We need prefixes starting at $a$ or $b+1$ as well as at $1$.
+
+Fix the boundary states. On the reference tape the probability
+of seeing them is a product of three probabilities, one for each
+piece. These products sum to one. If the three ratios have small
+fourth moments, the probability of a first deletion with these states
+is at most $2^{-\Omega(r)}$ times this product. Otherwise the
+product itself is $2^{-\Omega(r^2)}$ and we can afford to sum
+over the $2^{O(PS)}$ choices of states. Section~\ref{sec:lower} gives the details.
+
+Liu, Nguyen and Yang~\cite[Section~1.2 of the full version]{linear}
+observed that Wiedemann's algorithm~\cite{wiedemann} gives $O(n)$
+space in $O(n)$ passes. We use Coppersmith's block method~\cite{block}
+to obtain the intermediate bounds.
+
+Let $A$ be the matrix of the first $n$ rows. One pass multiplies
+a block of $k$ vectors by $A$. We use $d$ successive powers of $A$
+to write a candidate solution and the same powers to check it.
+The resulting square matrix has $d^2$ blocks of size $k\times k$.
+Since block $(i,j)$ depends only on $i+j$, it suffices to keep
+$2d-1$ blocks. For $kd=\Theta(n)$ these take $O(nk)$ bits.
+Taking $d$ of order $P$ saves a factor of $P$ until $k$ is constant.
+
+Since $A$ may be singular, we keep one extra equation.
+In Section~\ref{sec:upper} we count pairs of secrets with the same
+labels and show that any fixed rule for choosing a solution
+recovers $x$ with probability at least $3/4$.

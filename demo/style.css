@@ -1,0 +1,233 @@
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#fffdf8, #191b2f);
+  --ink: light-dark(#252437, #fff6e7);
+  --quiet: light-dark(#615f70, #dcd9f0);
+  --line: light-dark(#e3e0da, #393a52);
+  --soft: light-dark(#f1eff9, #282843);
+  --action: light-dark(#6656a4, #e6d5ff);
+  --signal: light-dark(#c13f37, #ff877b);
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    16px/1.55 "Helvetica Neue",
+    Arial,
+    sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+:root[data-theme="light"] {
+  color-scheme: only light;
+}
+:root[data-theme="dark"] {
+  color-scheme: only dark;
+}
+* {
+  box-sizing: border-box;
+}
+
+/* The website supplies the page margins and heading when embedded. */
+body:has(> header) {
+  width: min(1080px, 88%);
+  margin: auto;
+}
+header {
+  margin-top: clamp(24px, 4vw, 44px);
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+h1 {
+  margin: 0;
+  font:
+    400 clamp(30px, 5vw, 54px) / 1.1 Georgia,
+    serif;
+  letter-spacing: -0.04em;
+}
+p {
+  color: var(--quiet);
+  margin: 8px 0 0;
+  max-width: 65ch;
+  text-wrap: pretty;
+}
+
+main {
+  max-width: 900px;
+  padding-inline: 5px;
+  margin: auto;
+}
+figure {
+  margin: 20px 0;
+}
+figcaption,
+#order {
+  text-align: center;
+  color: var(--quiet);
+  font-size: 14px;
+  max-width: none;
+}
+#order {
+  font: 500 17px/1.5 ui-monospace, monospace;
+  letter-spacing: 0.08em;
+}
+#tape {
+  display: grid;
+  grid-template-columns: auto repeat(3, 1fr);
+  gap: 7px;
+  height: 238px;
+  grid-template-rows: repeat(var(--passes), 1fr) 28px;
+  align-items: center;
+  margin: 16px auto;
+}
+.pass {
+  color: var(--quiet);
+  font-size: 14px;
+  padding-right: 4px;
+}
+.total {
+  text-align: center;
+  font: 500 17px ui-monospace, monospace;
+}
+.cell {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  font: 500 22px/1 ui-monospace, monospace;
+  border-radius: 5px;
+  background: var(--soft);
+  color: var(--action);
+}
+.middle {
+  background: var(--action);
+  color: var(--paper);
+}
+.unread {
+  background: transparent;
+  border: 1px dashed var(--quiet);
+  color: var(--quiet);
+}
+#totals {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+  font-weight: 500;
+}
+output {
+  margin-right: auto;
+  font:
+    500 18px/1.4 ui-monospace,
+    Menlo,
+    monospace;
+}
+button,
+summary,
+input {
+  cursor: pointer;
+  min-height: 44px;
+  font: inherit;
+  touch-action: manipulation;
+}
+button {
+  border: none;
+  min-width: 44px;
+  padding: 0;
+  background: transparent;
+  color: var(--action);
+}
+#example {
+  border-block: 5px solid transparent;
+  background: var(--soft);
+  background-clip: padding-box;
+  border-radius: 22px;
+  padding-inline: 14px;
+  font-size: 14px;
+  min-width: 104px;
+}
+#reset {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: var(--quiet);
+}
+input {
+  display: block;
+  width: 100%;
+  margin: 0;
+  accent-color: var(--action);
+  touch-action: pan-y;
+}
+:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: 3px;
+}
+@media (hover: hover) {
+  #example:hover {
+    background-color: var(--line);
+  }
+  #reset:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+#reading {
+  margin: 8px 0 22px;
+  color: var(--ink);
+  font:
+    21px/1.4 Newsreader,
+    Georgia,
+    serif;
+  font-variant-numeric: tabular-nums;
+}
+details {
+  border-top: 1px solid var(--line);
+}
+summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-block: 18px;
+  font-weight: 500;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary::after {
+  content: "+";
+  font-size: 22px;
+  line-height: 1;
+}
+details[open] summary::after {
+  content: "−";
+}
+details p {
+  margin: 0 0 24px;
+}
+@media (max-width: 600px) {
+  .controls {
+    column-gap: 8px;
+  }
+  #reset span {
+    display: none;
+  }
+  #reading {
+    font-size: 19px;
+  }
+}
+
+/* Allow a second line without moving the explanation during a drag. */
+@media (max-width: 26rem) {
+  #reading {
+    min-height: 2lh;
+    text-wrap: balance;
+  }
+}

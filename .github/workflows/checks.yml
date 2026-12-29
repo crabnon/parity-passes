@@ -1,0 +1,45 @@
+name: Check Parity Passes
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+
+jobs:
+  finite:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Check finite examples
+        run: |
+          python3 -I tests/moments.py
+          python3 -I tests/intervals.py
+          python3 -I tests/blocks.py
+  proofs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c # v1
+        with:
+          lake-package-directory: lean
+          auto-config: "false"
+          build: "true"
+          use-mathlib-cache: "true"
+          use-github-cache: "false"
+      - name: Replay proofs and check axioms
+        working-directory: lean
+        run: lake env lean -DwarningAsError=true --run Audit.lean
+      - name: Check paper statements and examples
+        working-directory: lean
+        run: |
+          for file in ../tests/*.lean; do
+            lake env lean -DwarningAsError=true "$file"
+          done
