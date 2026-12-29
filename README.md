@@ -4,7 +4,7 @@ How much space can we save by reading the same equations more than once?
 
 ## Overview
 
-[Lean proofs](lean/) · [Theorem statements](lean/README.md#statements) · [Proof audit](lean/Audit.lean)
+[Interactive figure](demo/) · [Lean proofs](lean/) · [Theorem statements](lean/README.md#statements) · [Proof audit](lean/Audit.lean)
 
 A learner sees independent uniform binary vectors paired with their inner
 products with a uniform secret of length $n$. Each of the $P$ passes
@@ -20,7 +20,10 @@ $$
 
 ## Installation
 
-Install [Elan](https://github.com/leanprover/elan) and Git.
+Open [demo/index.html](demo/index.html) locally to explore the cut in
+Section 2.2. The figure runs without a build step.
+
+For the proofs, install [Elan](https://github.com/leanprover/elan) and Git.
 The [toolchain](lean/lean-toolchain) selects Lean 4.24.0 and the
 [Lake manifest](lean/lake-manifest.json) pins Mathlib and its dependencies.
 
